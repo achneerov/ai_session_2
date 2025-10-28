@@ -10,8 +10,12 @@ import anthropic
 app = Flask(__name__)
 CORS(app)
 
-# Initialize Anthropic client
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+# Initialize Anthropic client - lazy init to avoid httpx issues on startup
+def get_anthropic_client():
+    global client
+    if 'client' not in globals():
+        client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+    return client
 
 # Cache for emotion detection model
 emotion_model = None
@@ -80,6 +84,7 @@ The user currently appears to be feeling {emotion}. Subtly adjust your tone and 
 Be genuine, empathetic, and interested in their thoughts and feelings."""
 
         # Call Claude API
+        client = get_anthropic_client()
         message = client.messages.create(
             model="claude-3-5-haiku-20241022",
             max_tokens=150,
