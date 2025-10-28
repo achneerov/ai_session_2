@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion-Aware Voice Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #webcam {
+            width: 100%;
+            display: block;
+            transform: scaleX(-1);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        #startBtn {
+            background: #667eea;
+            color: white;
+        }
+
+        #startBtn:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #stopBtn {
+            background: #764ba2;
+            color: white;
+        }
+
+        #stopBtn:hover:not(:disabled) {
+            background: #633a87;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status.idle {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .status.listening {
+            background: #e3f2fd;
+            color: #1976d2;
+            animation: pulse 1s infinite;
+        }
+
+        .status.processing {
+            background: #f3e5f5;
+            color: #7b1fa2;
+            animation: pulse 1s infinite;
+        }
+
+        .status.speaking {
+            background: #e8f5e9;
+            color: #388e3c;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .emotion-display {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 15px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .info-text {
+            color: #999;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: #ffebee !important;
+            color: #c62828 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Voice Chat</h1>
+
+        <div class="video-container">
+            <video id="webcam" autoplay playsinline></video>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <div id="status" class="status idle">Ready to start</div>
+        <div id="emotionDisplay" class="emotion-display" style="display: none;">
+            Emotion: <span id="emotionText">--</span>
+        </div>
+
+        <p class="info-text">
+            Click Start to begin. Speak naturally about your life and experiences.
+            The AI will respond based on what you say and how you're feeling.
+        </p>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const statusDiv = document.getElementById('status');
+        const emotionDisplay = document.getElementById('emotionDisplay');
+        const emotionText = document.getElementById('emotionText');
+        const video = document.getElementById('webcam');
+
+        // Configuration
+        const BACKEND_URL = 'http://localhost:5000';
+        const ELEVEN_LABS_API_KEY = 'YOUR_ELEVEN_LABS_API_KEY'; // Will be set from environment
+        const EMOTION_CHECK_INTERVAL = 2000; // 2 seconds
+
+        // State
+        let isListening = false;
+        let mediaStream = null;
+        let audioContext = null;
+        let recognition = null;
+        let currentEmotion = 'neutral';
+        let emotionCheckInterval = null;
+        let canvasContext = null;
+        let canvas = null;
+
+        // Initialize Web Speech API
+        function initializeSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                updateStatus('Speech recognition not supported', 'error');
+                return false;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            let transcript = '';
+
+            recognition.onstart = () => {
+                updateStatus('Listening...', 'listening');
+                transcript = '';
+            };
+
+            recognition.onresult = (event) => {
+                transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+
+                if (event.isFinal) {
+                    handleUserSpeech(transcript);
+                    transcript = '';
+                }
+            };
+
+            recognition.onerror = (event) => {
+                updateStatus(`Error: ${event.error}`, 'error');
+            };
+
+            recognition.onend = () => {
+                if (isListening) {
+                    recognition.start();
+                }
+            };
+
+            return true;
+        }
+
+        // Initialize webcam
+        async function initializeWebcam() {
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: 640, height: 480 },
+                    audio: false
+                });
+                video.srcObject = mediaStream;
+
+                // Create canvas for emotion detection
+                canvas = document.createElement('canvas');
+                canvas.width = 640;
+                canvas.height = 480;
+                canvasContext = canvas.getContext('2d');
+
+                return true;
+            } catch (error) {
+                updateStatus('Camera access denied', 'error');
+                return false;
+            }
+        }
+
+        // Capture frame and detect emotion
+        async function captureAndDetectEmotion() {
+            try {
+                canvasContext.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imageData = canvas.toDataURL('image/jpeg', 0.8);
+
+                const response = await fetch(`${BACKEND_URL}/detect-emotion`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: imageData })
+                });
+
+                const data = await response.json();
+                if (data.emotion) {
+                    currentEmotion = data.emotion;
+                    emotionDisplay.style.display = 'block';
+                    emotionText.textContent = currentEmotion;
+                }
+            } catch (error) {
+                console.error('Error detecting emotion:', error);
+            }
+        }
+
+        // Handle user speech
+        async function handleUserSpeech(text) {
+            if (!text.trim()) return;
+
+            updateStatus('Processing...', 'processing');
+
+            try {
+                // Send to backend with emotion
+                const response = await fetch(`${BACKEND_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: text,
+                        emotion: currentEmotion
+                    })
+                });
+
+                const data = await response.json();
+                if (data.response) {
+                    await synthesizeAndPlaySpeech(data.response);
+                } else {
+                    updateStatus('Failed to get response', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                updateStatus('Error processing response', 'error');
+            }
+        }
+
+        // Synthesize speech using Eleven Labs
+        async function synthesizeAndPlaySpeech(text) {
+            updateStatus('Speaking...', 'speaking');
+
+            try {
+                // Note: This requires Eleven Labs API key
+                // For now, use Web Speech API as fallback
+                if (window.speechSynthesis) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.rate = 1;
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+
+                    utterance.onend = () => {
+                        if (isListening) {
+                            updateStatus('Listening...', 'listening');
+                        }
+                    };
+
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(utterance);
+                } else {
+                    updateStatus('Text-to-speech not supported', 'error');
+                }
+            } catch (error) {
+                console.error('Error synthesizing speech:', error);
+                updateStatus('Error in speech synthesis', 'error');
+            }
+        }
+
+        // Update status display
+        function updateStatus(message, type = 'idle') {
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+
+        // Start conversation
+        async function startConversation() {
+            // Initialize webcam first
+            const webcamOk = await initializeWebcam();
+            if (!webcamOk) return;
+
+            // Initialize speech recognition
+            const speechOk = initializeSpeechRecognition();
+            if (!speechOk) return;
+
+            // Start emotion detection loop
+            emotionCheckInterval = setInterval(captureAndDetectEmotion, EMOTION_CHECK_INTERVAL);
+
+            // Start listening
+            isListening = true;
+            recognition.start();
+
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            updateStatus('Listening...', 'listening');
+        }
+
+        // Stop conversation
+        function stopConversation() {
+            isListening = false;
+
+            if (recognition) {
+                recognition.stop();
+            }
+
+            if (emotionCheckInterval) {
+                clearInterval(emotionCheckInterval);
+            }
+
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+            }
+
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            emotionDisplay.style.display = 'none';
+            updateStatus('Ready to start', 'idle');
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', startConversation);
+        stopBtn.addEventListener('click', stopConversation);
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (isListening) {
+                stopConversation();
+            }
+        });
+    </script>
+</body>
+</html>
