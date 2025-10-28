@@ -6,9 +6,22 @@ from deepface import DeepFace
 import base64
 import os
 import anthropic
+import logging
+from datetime import datetime
 
 app = Flask(__name__)
 CORS(app)
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('conversation_log.txt'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
 
 # Initialize Anthropic client - lazy init to avoid httpx issues on startup
 def get_anthropic_client():
@@ -37,12 +50,13 @@ def get_emotion_from_frame(image_data):
         if result and len(result) > 0:
             emotions = result[0]['emotion']
             dominant_emotion = result[0]['dominant_emotion']
+            logger.info(f"🎭 Emotion detected: {dominant_emotion} (confidence: {emotions.get(dominant_emotion, 0):.2f})")
             return {
                 'emotion': dominant_emotion,
                 'confidence': emotions.get(dominant_emotion, 0)
             }
     except Exception as e:
-        print(f"Error detecting emotion: {e}")
+        logger.error(f"Error detecting emotion: {e}")
 
     return None
 
@@ -77,6 +91,10 @@ def chat():
         if not user_text:
             return jsonify({'error': 'No text provided'}), 400
 
+        # Log user input
+        logger.info(f"👤 User said: {user_text}")
+        logger.info(f"😊 Current emotion: {emotion}")
+
         # Build system prompt with emotion context
         system_prompt = f"""You are a warm, conversational AI friend who talks with users about their lives and experiences.
 Keep responses concise and natural (2-4 sentences typically).
@@ -84,6 +102,7 @@ The user currently appears to be feeling {emotion}. Subtly adjust your tone and 
 Be genuine, empathetic, and interested in their thoughts and feelings."""
 
         # Call Claude API
+        logger.info(f"🔄 Calling Claude API (model: claude-3-5-haiku-20241022)...")
         client = get_anthropic_client()
         message = client.messages.create(
             model="claude-3-5-haiku-20241022",
@@ -95,9 +114,13 @@ Be genuine, empathetic, and interested in their thoughts and feelings."""
         )
 
         response_text = message.content[0].text
+        logger.info(f"🤖 AI responded: {response_text}")
+        logger.info(f"📊 API Usage - Input: {message.usage.input_tokens} tokens, Output: {message.usage.output_tokens} tokens\n")
+
         return jsonify({'response': response_text})
 
     except Exception as e:
+        logger.error(f"❌ Error in chat: {str(e)}")
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
