@@ -275,14 +275,17 @@
             };
 
             recognition.onresult = (event) => {
-                // Accumulate all transcripts from this event
-                let currentTranscript = '';
+                // Only process final results to avoid duplication
+                let finalTranscript = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
-                    currentTranscript += event.results[i][0].transcript;
+                    finalTranscript += event.results[i][0].transcript;
+                    // Only accumulate if this result is final
+                    if (event.results[i].isFinal) {
+                        accumulatedTranscript += event.results[i][0].transcript + ' ';
+                    }
                 }
 
-                accumulatedTranscript += currentTranscript;
-                console.log(`[Speech] Accumulated: "${accumulatedTranscript}", Current: "${currentTranscript}"`);
+                console.log(`[Speech] Final: "${finalTranscript}", Accumulated so far: "${accumulatedTranscript.trim()}"`);
 
                 // Clear existing timeout
                 if (speechTimeoutId) {
@@ -380,32 +383,50 @@
             }
 
             console.log(`[Chat] Starting to handle user speech: "${text}"`);
+            console.log(`[Chat] Current emotion: ${currentEmotion}`);
             updateStatus('Processing...', 'processing');
             updateApiStatus('sending', '🟡 Sending to Claude API...');
 
             try {
                 // Send to backend with emotion
+                const requestBody = {
+                    text: text,
+                    emotion: currentEmotion
+                };
+                console.log(`[Chat] Sending request:`, requestBody);
+
                 const response = await fetch(`${BACKEND_URL}/chat`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        text: text,
-                        emotion: currentEmotion
-                    })
+                    body: JSON.stringify(requestBody)
                 });
 
+                console.log(`[Chat] Response status: ${response.status}`);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error(`[Chat] HTTP ${response.status}: ${errorText}`);
+                    updateApiStatus('error', `❌ Server error (${response.status})`);
+                    updateStatus('Server error', 'error');
+                    return;
+                }
+
                 const data = await response.json();
+                console.log(`[Chat] Response data:`, data);
+
                 if (data.response) {
                     apiCallCount++;
                     lastApiResponse = new Date().toLocaleTimeString();
                     updateApiStatus('success', `✅ API Call #${apiCallCount} successful - Last response: ${lastApiResponse}`);
+                    console.log(`[Chat] Claude responded: "${data.response}"`);
                     await synthesizeAndPlaySpeech(data.response);
                 } else {
+                    console.error(`[Chat] No response in data:`, data);
                     updateApiStatus('error', '❌ Failed to get response from Claude');
                     updateStatus('Failed to get response', 'error');
                 }
             } catch (error) {
-                console.error('Error:', error);
+                console.error('[Chat] Catch block error:', error);
                 updateApiStatus('error', `❌ API Error: ${error.message}`);
                 updateStatus('Error processing response', 'error');
             }
