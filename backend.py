@@ -10,7 +10,15 @@ import logging
 from datetime import datetime
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, supports_credentials=True)
+
+# Add CORS headers to every response
+@app.after_request
+def after_request(response):
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
+    response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
+    return response
 
 # Configure logging
 logging.basicConfig(
@@ -92,6 +100,9 @@ def chat():
             return jsonify({'error': 'No text provided'}), 400
 
         # Log user input
+        print(f"\n{'='*60}")
+        print(f"👤 USER SAID: {user_text}")
+        print(f"😊 EMOTION: {emotion}")
         logger.info(f"👤 User said: {user_text}")
         logger.info(f"😊 Current emotion: {emotion}")
 
@@ -102,6 +113,7 @@ The user currently appears to be feeling {emotion}. Subtly adjust your tone and 
 Be genuine, empathetic, and interested in their thoughts and feelings."""
 
         # Call Claude API
+        print(f"🔄 CALLING CLAUDE API (model: claude-3-5-haiku-20241022)...")
         logger.info(f"🔄 Calling Claude API (model: claude-3-5-haiku-20241022)...")
         client = get_anthropic_client()
         message = client.messages.create(
@@ -114,6 +126,9 @@ Be genuine, empathetic, and interested in their thoughts and feelings."""
         )
 
         response_text = message.content[0].text
+        print(f"🤖 AI RESPONDED: {response_text}")
+        print(f"📊 API USAGE - Input: {message.usage.input_tokens} tokens, Output: {message.usage.output_tokens} tokens")
+        print(f"{'='*60}\n")
         logger.info(f"🤖 AI responded: {response_text}")
         logger.info(f"📊 API Usage - Input: {message.usage.input_tokens} tokens, Output: {message.usage.output_tokens} tokens\n")
 
@@ -124,4 +139,4 @@ Be genuine, empathetic, and interested in their thoughts and feelings."""
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000, threaded=True)
+    app.run(debug=True, port=5001, threaded=True)

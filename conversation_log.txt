@@ -1,0 +1,345 @@
+2025-10-28 19:53:56,452 - WARNING -  * Debugger is active!
+2025-10-28 19:53:56,462 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:54:01,739 - INFO -  * Detected change in '/Users/alexanderchneerov/D/ai_session_2/backend.py', reloading
+2025-10-28 19:54:05,241 - WARNING -  * Debugger is active!
+2025-10-28 19:54:05,254 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:54:21,939 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-28 19:54:21,940 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-28 19:54:21,940 - INFO -  * Restarting with stat
+2025-10-28 19:54:24,726 - WARNING -  * Debugger is active!
+2025-10-28 19:54:24,736 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:55:05,723 - INFO -  * Detected change in '/Users/alexanderchneerov/D/ai_session_2/backend.py', reloading
+2025-10-28 19:55:06,111 - INFO -  * Restarting with stat
+2025-10-28 19:55:10,039 - WARNING -  * Debugger is active!
+2025-10-28 19:55:10,050 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:55:29,477 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-28 19:55:29,478 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-28 19:55:29,478 - INFO -  * Restarting with stat
+2025-10-28 19:55:32,511 - WARNING -  * Debugger is active!
+2025-10-28 19:55:32,522 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:56:23,202 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-28 19:56:23,203 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-28 19:56:23,204 - INFO -  * Restarting with stat
+2025-10-28 19:56:26,039 - WARNING -  * Debugger is active!
+2025-10-28 19:56:26,049 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:56:43,958 - INFO -  * Detected change in '/Users/alexanderchneerov/D/ai_session_2/backend.py', reloading
+2025-10-28 19:56:44,311 - INFO -  * Restarting with stat
+2025-10-28 19:56:47,463 - WARNING -  * Debugger is active!
+2025-10-28 19:56:47,474 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:56:59,988 - INFO -  * Detected change in '/Users/alexanderchneerov/D/ai_session_2/backend.py', reloading
+2025-10-28 19:57:00,299 - INFO -  * Restarting with stat
+2025-10-28 19:57:03,169 - WARNING -  * Debugger is active!
+2025-10-28 19:57:03,178 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:57:13,622 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2025-10-28 19:57:13,622 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-28 19:57:13,623 - INFO -  * Restarting with stat
+2025-10-28 19:57:16,084 - WARNING -  * Debugger is active!
+2025-10-28 19:57:16,094 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:57:28,241 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:28] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:34,247 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:34] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:37,081 - INFO - 🎭 Emotion detected: neutral (confidence: 92.16)
+2025-10-28 19:57:37,081 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:37] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:38,341 - INFO - 🎭 Emotion detected: fear (confidence: 33.20)
+2025-10-28 19:57:38,343 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:38] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:38,801 - INFO - 🎭 Emotion detected: sad (confidence: 42.86)
+2025-10-28 19:57:38,801 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:38] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:40,245 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:40] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:40,333 - INFO - 🎭 Emotion detected: neutral (confidence: 37.97)
+2025-10-28 19:57:40,333 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:40] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:42,330 - INFO - 🎭 Emotion detected: neutral (confidence: 66.36)
+2025-10-28 19:57:42,330 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:42] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:42,551 - INFO - 🎭 Emotion detected: sad (confidence: 40.45)
+2025-10-28 19:57:42,551 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:42] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:43,994 - INFO - 🎭 Emotion detected: fear (confidence: 33.47)
+2025-10-28 19:57:43,994 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:43] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:44,321 - INFO - 🎭 Emotion detected: neutral (confidence: 77.16)
+2025-10-28 19:57:44,322 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:44] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:46,248 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:46] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:46,302 - INFO - 🎭 Emotion detected: happy (confidence: 98.73)
+2025-10-28 19:57:46,303 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:46] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:46,986 - INFO - 🎭 Emotion detected: neutral (confidence: 74.08)
+2025-10-28 19:57:46,987 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:46] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:48,326 - INFO - 🎭 Emotion detected: happy (confidence: 50.95)
+2025-10-28 19:57:48,326 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:48] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:50,322 - INFO - 🎭 Emotion detected: sad (confidence: 97.92)
+2025-10-28 19:57:50,322 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:50] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:52,254 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:52] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:52,335 - INFO - 🎭 Emotion detected: neutral (confidence: 89.26)
+2025-10-28 19:57:52,335 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:52] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:54,334 - INFO - 🎭 Emotion detected: angry (confidence: 67.65)
+2025-10-28 19:57:54,335 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:54] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:56,332 - INFO - 🎭 Emotion detected: happy (confidence: 71.84)
+2025-10-28 19:57:56,332 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:56] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:58,257 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:58] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:57:58,331 - INFO - 🎭 Emotion detected: happy (confidence: 97.74)
+2025-10-28 19:57:58,332 - INFO - 127.0.0.1 - - [28/Oct/2025 19:57:58] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:00,328 - INFO - 🎭 Emotion detected: neutral (confidence: 99.85)
+2025-10-28 19:58:00,329 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:00] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:02,326 - INFO - 🎭 Emotion detected: sad (confidence: 80.58)
+2025-10-28 19:58:02,326 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:02] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:04,251 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:04] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:04,308 - INFO - 🎭 Emotion detected: neutral (confidence: 56.82)
+2025-10-28 19:58:04,308 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:04] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:06,314 - INFO - 🎭 Emotion detected: neutral (confidence: 80.33)
+2025-10-28 19:58:06,314 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:06] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:08,326 - INFO - 🎭 Emotion detected: neutral (confidence: 69.60)
+2025-10-28 19:58:08,327 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:08] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:10,258 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:10] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:10,326 - INFO - 🎭 Emotion detected: neutral (confidence: 99.89)
+2025-10-28 19:58:10,326 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:10] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:12,331 - INFO - 🎭 Emotion detected: neutral (confidence: 65.41)
+2025-10-28 19:58:12,332 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:12] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:14,306 - INFO - 🎭 Emotion detected: neutral (confidence: 99.76)
+2025-10-28 19:58:14,306 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:14] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:16,259 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:16] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:16,330 - INFO - 🎭 Emotion detected: neutral (confidence: 89.70)
+2025-10-28 19:58:16,331 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:16] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:18,329 - INFO - 🎭 Emotion detected: surprise (confidence: 79.20)
+2025-10-28 19:58:18,329 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:18] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:20,332 - INFO - 🎭 Emotion detected: angry (confidence: 57.71)
+2025-10-28 19:58:20,333 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:20] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:22,266 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:22] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:22,353 - INFO - 🎭 Emotion detected: sad (confidence: 46.85)
+2025-10-28 19:58:22,353 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:22] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:24,331 - INFO - 🎭 Emotion detected: sad (confidence: 53.21)
+2025-10-28 19:58:24,331 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:24] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:26,326 - INFO - 🎭 Emotion detected: neutral (confidence: 74.06)
+2025-10-28 19:58:26,326 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:26] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:28,264 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:28] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:28,310 - INFO - 🎭 Emotion detected: sad (confidence: 46.06)
+2025-10-28 19:58:28,310 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:28] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:30,338 - INFO - 🎭 Emotion detected: neutral (confidence: 45.54)
+2025-10-28 19:58:30,339 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:30] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:32,329 - INFO - 🎭 Emotion detected: sad (confidence: 73.56)
+2025-10-28 19:58:32,330 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:32] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:34,272 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:34] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:34,384 - INFO - 🎭 Emotion detected: sad (confidence: 73.78)
+2025-10-28 19:58:34,384 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:34] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:36,329 - INFO - 🎭 Emotion detected: neutral (confidence: 58.41)
+2025-10-28 19:58:36,329 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:36] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:38,338 - INFO - 🎭 Emotion detected: fear (confidence: 91.45)
+2025-10-28 19:58:38,339 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:38] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:40,275 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:40] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:40,344 - INFO - 🎭 Emotion detected: fear (confidence: 38.64)
+2025-10-28 19:58:40,344 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:40] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:41,456 - INFO -  * Detected change in '/Users/alexanderchneerov/D/ai_session_2/backend.py', reloading
+2025-10-28 19:58:41,836 - INFO -  * Detected change in '/Users/alexanderchneerov/D/ai_session_2/backend.py', reloading
+2025-10-28 19:58:41,836 - INFO -  * Restarting with stat
+2025-10-28 19:58:42,217 - INFO -  * Restarting with stat
+2025-10-28 19:58:45,826 - WARNING -  * Debugger is active!
+2025-10-28 19:58:45,831 - WARNING -  * Debugger is active!
+2025-10-28 19:58:45,846 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:58:45,848 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:58:46,278 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:46] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:46,400 - INFO - 🎭 Emotion detected: neutral (confidence: 78.19)
+2025-10-28 19:58:46,400 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:46] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:46,402 - INFO - 🎭 Emotion detected: neutral (confidence: 95.47)
+2025-10-28 19:58:46,402 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:46] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:46,408 - INFO - 🎭 Emotion detected: neutral (confidence: 64.02)
+2025-10-28 19:58:46,408 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:46] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:48,332 - INFO - 🎭 Emotion detected: neutral (confidence: 89.83)
+2025-10-28 19:58:48,332 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:48] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:50,331 - INFO - 🎭 Emotion detected: fear (confidence: 92.00)
+2025-10-28 19:58:50,331 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:50] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:52,271 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:52] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:52,333 - INFO - 🎭 Emotion detected: neutral (confidence: 95.59)
+2025-10-28 19:58:52,333 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:52] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:54,366 - INFO - 🎭 Emotion detected: neutral (confidence: 78.78)
+2025-10-28 19:58:54,366 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:54] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:56,340 - INFO - 🎭 Emotion detected: neutral (confidence: 77.22)
+2025-10-28 19:58:56,341 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:56] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:58,278 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:58] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:58:58,334 - INFO - 🎭 Emotion detected: neutral (confidence: 87.03)
+2025-10-28 19:58:58,334 - INFO - 127.0.0.1 - - [28/Oct/2025 19:58:58] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:46,866 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2025-10-28 19:59:46,867 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-28 19:59:46,867 - INFO -  * Restarting with stat
+2025-10-28 19:59:49,310 - WARNING -  * Debugger is active!
+2025-10-28 19:59:49,321 - INFO -  * Debugger PIN: 129-172-620
+2025-10-28 19:59:49,354 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:49] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:49,803 - INFO - 🎭 Emotion detected: neutral (confidence: 57.17)
+2025-10-28 19:59:49,804 - INFO - 🎭 Emotion detected: happy (confidence: 85.75)
+2025-10-28 19:59:49,804 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:49] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:49,804 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:49] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:51,762 - INFO - 🎭 Emotion detected: happy (confidence: 95.76)
+2025-10-28 19:59:51,762 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:51] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:53,757 - INFO - 🎭 Emotion detected: neutral (confidence: 50.59)
+2025-10-28 19:59:53,758 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:53] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:55,699 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:55] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:55,757 - INFO - 🎭 Emotion detected: sad (confidence: 48.03)
+2025-10-28 19:59:55,757 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:55] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:57,799 - INFO - 🎭 Emotion detected: sad (confidence: 86.02)
+2025-10-28 19:59:57,800 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:57] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 19:59:59,759 - INFO - 🎭 Emotion detected: neutral (confidence: 93.33)
+2025-10-28 19:59:59,759 - INFO - 127.0.0.1 - - [28/Oct/2025 19:59:59] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:01,702 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:01] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:01,765 - INFO - 🎭 Emotion detected: neutral (confidence: 97.23)
+2025-10-28 20:00:01,766 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:01] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:03,754 - INFO - 🎭 Emotion detected: sad (confidence: 41.60)
+2025-10-28 20:00:03,754 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:03] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:05,753 - INFO - 🎭 Emotion detected: sad (confidence: 79.36)
+2025-10-28 20:00:05,753 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:05] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:07,699 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:07] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:07,751 - INFO - 🎭 Emotion detected: sad (confidence: 78.83)
+2025-10-28 20:00:07,751 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:07] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:09,742 - INFO - 🎭 Emotion detected: fear (confidence: 31.36)
+2025-10-28 20:00:09,742 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:09] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:11,765 - INFO - 🎭 Emotion detected: sad (confidence: 36.14)
+2025-10-28 20:00:11,766 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:11] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:13,705 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:13] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:13,772 - INFO - 🎭 Emotion detected: sad (confidence: 51.16)
+2025-10-28 20:00:13,772 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:13] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:15,775 - INFO - 🎭 Emotion detected: happy (confidence: 61.04)
+2025-10-28 20:00:15,775 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:15] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:17,769 - INFO - 🎭 Emotion detected: neutral (confidence: 81.05)
+2025-10-28 20:00:17,770 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:17] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:19,711 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:19] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:19,769 - INFO - 🎭 Emotion detected: neutral (confidence: 94.03)
+2025-10-28 20:00:19,770 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:19] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:21,757 - INFO - 🎭 Emotion detected: neutral (confidence: 98.28)
+2025-10-28 20:00:21,757 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:21] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:23,776 - INFO - 🎭 Emotion detected: neutral (confidence: 95.85)
+2025-10-28 20:00:23,776 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:23] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:25,712 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:25] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:25,776 - INFO - 🎭 Emotion detected: neutral (confidence: 84.46)
+2025-10-28 20:00:25,776 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:25] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:27,782 - INFO - 🎭 Emotion detected: fear (confidence: 59.06)
+2025-10-28 20:00:27,782 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:27] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:29,777 - INFO - 🎭 Emotion detected: fear (confidence: 74.80)
+2025-10-28 20:00:29,777 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:29] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:31,711 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:31] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:31,776 - INFO - 🎭 Emotion detected: fear (confidence: 63.68)
+2025-10-28 20:00:31,776 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:31] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:33,768 - INFO - 🎭 Emotion detected: fear (confidence: 43.30)
+2025-10-28 20:00:33,769 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:33] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:35,770 - INFO - 🎭 Emotion detected: neutral (confidence: 66.70)
+2025-10-28 20:00:35,770 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:35] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:37,717 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:37] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:37,777 - INFO - 🎭 Emotion detected: sad (confidence: 41.38)
+2025-10-28 20:00:37,777 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:37] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:39,761 - INFO - 🎭 Emotion detected: sad (confidence: 56.84)
+2025-10-28 20:00:39,762 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:39] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:41,778 - INFO - 🎭 Emotion detected: sad (confidence: 36.02)
+2025-10-28 20:00:41,778 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:41] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:43,718 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:43] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:43,784 - INFO - 🎭 Emotion detected: fear (confidence: 45.48)
+2025-10-28 20:00:43,784 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:43] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:45,763 - INFO - 🎭 Emotion detected: sad (confidence: 60.32)
+2025-10-28 20:00:45,763 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:45] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:47,753 - INFO - 🎭 Emotion detected: fear (confidence: 52.47)
+2025-10-28 20:00:47,753 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:47] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:49,720 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:49] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:49,808 - INFO - 🎭 Emotion detected: fear (confidence: 63.81)
+2025-10-28 20:00:49,809 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:49] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:51,786 - INFO - 🎭 Emotion detected: fear (confidence: 47.23)
+2025-10-28 20:00:51,787 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:51] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:53,779 - INFO - 🎭 Emotion detected: neutral (confidence: 90.07)
+2025-10-28 20:00:53,779 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:53] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:55,730 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:55] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:55,790 - INFO - 🎭 Emotion detected: fear (confidence: 84.89)
+2025-10-28 20:00:55,790 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:55] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:57,852 - INFO - 🎭 Emotion detected: fear (confidence: 94.36)
+2025-10-28 20:00:57,852 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:57] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:00:59,787 - INFO - 🎭 Emotion detected: fear (confidence: 63.23)
+2025-10-28 20:00:59,787 - INFO - 127.0.0.1 - - [28/Oct/2025 20:00:59] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:01,729 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:01] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:01,792 - INFO - 🎭 Emotion detected: neutral (confidence: 58.24)
+2025-10-28 20:01:01,792 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:01] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:03,777 - INFO - 🎭 Emotion detected: fear (confidence: 77.20)
+2025-10-28 20:01:03,777 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:03] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:05,797 - INFO - 🎭 Emotion detected: neutral (confidence: 47.43)
+2025-10-28 20:01:05,797 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:05] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:07,729 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:07] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:07,794 - INFO - 🎭 Emotion detected: fear (confidence: 85.66)
+2025-10-28 20:01:07,794 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:07] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:09,789 - INFO - 🎭 Emotion detected: neutral (confidence: 48.63)
+2025-10-28 20:01:09,789 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:09] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:11,874 - INFO - 🎭 Emotion detected: neutral (confidence: 54.08)
+2025-10-28 20:01:11,877 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:11] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:13,737 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:13] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:13,841 - INFO - 🎭 Emotion detected: fear (confidence: 63.51)
+2025-10-28 20:01:13,842 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:13] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:15,808 - INFO - 🎭 Emotion detected: sad (confidence: 43.33)
+2025-10-28 20:01:15,809 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:15] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:17,807 - INFO - 🎭 Emotion detected: fear (confidence: 77.88)
+2025-10-28 20:01:17,807 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:17] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:19,741 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:19] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:19,797 - INFO - 🎭 Emotion detected: fear (confidence: 50.56)
+2025-10-28 20:01:19,797 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:19] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:21,824 - INFO - 🎭 Emotion detected: neutral (confidence: 74.92)
+2025-10-28 20:01:21,824 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:21] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:23,793 - INFO - 🎭 Emotion detected: fear (confidence: 89.52)
+2025-10-28 20:01:23,794 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:23] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:25,735 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:25] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:25,783 - INFO - 🎭 Emotion detected: neutral (confidence: 75.44)
+2025-10-28 20:01:25,784 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:25] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:27,791 - INFO - 🎭 Emotion detected: neutral (confidence: 50.96)
+2025-10-28 20:01:27,791 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:27] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:29,801 - INFO - 🎭 Emotion detected: neutral (confidence: 69.07)
+2025-10-28 20:01:29,802 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:29] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:31,740 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:31] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:31,801 - INFO - 🎭 Emotion detected: sad (confidence: 99.99)
+2025-10-28 20:01:31,801 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:31] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:33,790 - INFO - 🎭 Emotion detected: sad (confidence: 99.69)
+2025-10-28 20:01:33,790 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:33] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:35,802 - INFO - 🎭 Emotion detected: angry (confidence: 67.85)
+2025-10-28 20:01:35,802 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:35] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:37,740 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:37] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:37,804 - INFO - 🎭 Emotion detected: neutral (confidence: 85.64)
+2025-10-28 20:01:37,804 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:37] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:39,798 - INFO - 🎭 Emotion detected: sad (confidence: 64.57)
+2025-10-28 20:01:39,799 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:39] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:41,793 - INFO - 🎭 Emotion detected: sad (confidence: 48.57)
+2025-10-28 20:01:41,794 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:41] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:43,736 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:43] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:43,790 - INFO - 🎭 Emotion detected: sad (confidence: 58.63)
+2025-10-28 20:01:43,790 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:43] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:45,804 - INFO - 🎭 Emotion detected: angry (confidence: 43.39)
+2025-10-28 20:01:45,804 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:45] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:47,848 - INFO - 🎭 Emotion detected: sad (confidence: 69.43)
+2025-10-28 20:01:47,849 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:47] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:49,747 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:49] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:49,834 - INFO - 🎭 Emotion detected: sad (confidence: 51.00)
+2025-10-28 20:01:49,835 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:49] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:54,591 - INFO - 🎭 Emotion detected: neutral (confidence: 80.37)
+2025-10-28 20:01:54,592 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:54] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:56,503 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:56] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:56,581 - INFO - 🎭 Emotion detected: happy (confidence: 70.16)
+2025-10-28 20:01:56,581 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:56] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:01:58,629 - INFO - 🎭 Emotion detected: fear (confidence: 76.08)
+2025-10-28 20:01:58,630 - INFO - 127.0.0.1 - - [28/Oct/2025 20:01:58] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:00,590 - INFO - 🎭 Emotion detected: sad (confidence: 42.51)
+2025-10-28 20:02:00,591 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:00] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:02,503 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:02] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:02,563 - INFO - 🎭 Emotion detected: neutral (confidence: 96.65)
+2025-10-28 20:02:02,563 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:02] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:04,558 - INFO - 🎭 Emotion detected: neutral (confidence: 97.65)
+2025-10-28 20:02:04,558 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:04] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:06,564 - INFO - 🎭 Emotion detected: neutral (confidence: 58.71)
+2025-10-28 20:02:06,564 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:06] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:08,510 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:08] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:08,578 - INFO - 🎭 Emotion detected: sad (confidence: 45.18)
+2025-10-28 20:02:08,578 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:08] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:10,569 - INFO - 🎭 Emotion detected: neutral (confidence: 81.85)
+2025-10-28 20:02:10,569 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:10] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:12,573 - INFO - 🎭 Emotion detected: neutral (confidence: 94.17)
+2025-10-28 20:02:12,574 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:12] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:14,506 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:14] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:14,566 - INFO - 🎭 Emotion detected: neutral (confidence: 77.36)
+2025-10-28 20:02:14,566 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:14] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:16,571 - INFO - 🎭 Emotion detected: neutral (confidence: 93.78)
+2025-10-28 20:02:16,572 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:16] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:18,570 - INFO - 🎭 Emotion detected: neutral (confidence: 96.61)
+2025-10-28 20:02:18,570 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:18] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:20,513 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:20] "OPTIONS /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:20,562 - INFO - 🎭 Emotion detected: neutral (confidence: 94.71)
+2025-10-28 20:02:20,562 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:20] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:22,598 - INFO - 🎭 Emotion detected: neutral (confidence: 78.15)
+2025-10-28 20:02:22,599 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:22] "POST /detect-emotion HTTP/1.1" 200 -
+2025-10-28 20:02:24,557 - INFO - 🎭 Emotion detected: sad (confidence: 94.98)
+2025-10-28 20:02:24,557 - INFO - 127.0.0.1 - - [28/Oct/2025 20:02:24] "POST /detect-emotion HTTP/1.1" 200 -
