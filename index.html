@@ -280,7 +280,11 @@
                     transcript += event.results[i][0].transcript;
                 }
 
-                if (event.isFinal) {
+                // Log every speech result for debugging
+                console.log(`[Speech] isFinal: ${event.isFinal}, transcript: "${transcript}"`);
+
+                if (event.isFinal && transcript.trim().length > 0) {
+                    console.log(`[Speech] Sending final transcript to Claude: "${transcript}"`);
                     handleUserSpeech(transcript);
                     transcript = '';
                 }
@@ -353,8 +357,12 @@
 
         // Handle user speech
         async function handleUserSpeech(text) {
-            if (!text.trim()) return;
+            if (!text.trim()) {
+                console.log('[Chat] Empty text, ignoring');
+                return;
+            }
 
+            console.log(`[Chat] Starting to handle user speech: "${text}"`);
             updateStatus('Processing...', 'processing');
             updateApiStatus('sending', '🟡 Sending to Claude API...');
 
