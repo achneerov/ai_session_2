@@ -253,6 +253,8 @@
         let canvas = null;
         let apiCallCount = 0;
         let lastApiResponse = null;
+        let speechTimeoutId = null;
+        let accumulatedTranscript = '';
 
         // Initialize Web Speech API
         function initializeSpeechRecognition() {
@@ -267,34 +269,49 @@
             recognition.interimResults = true;
             recognition.lang = 'en-US';
 
-            let transcript = '';
-
             recognition.onstart = () => {
                 updateStatus('Listening...', 'listening');
-                transcript = '';
+                accumulatedTranscript = '';
             };
 
             recognition.onresult = (event) => {
-                transcript = '';
+                // Accumulate all transcripts from this event
+                let currentTranscript = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
-                    transcript += event.results[i][0].transcript;
+                    currentTranscript += event.results[i][0].transcript;
                 }
 
-                // Log every speech result for debugging
-                console.log(`[Speech] isFinal: ${event.isFinal}, transcript: "${transcript}"`);
+                accumulatedTranscript += currentTranscript;
+                console.log(`[Speech] Accumulated: "${accumulatedTranscript}", Current: "${currentTranscript}"`);
 
-                if (event.isFinal && transcript.trim().length > 0) {
-                    console.log(`[Speech] Sending final transcript to Claude: "${transcript}"`);
-                    handleUserSpeech(transcript);
-                    transcript = '';
+                // Clear existing timeout
+                if (speechTimeoutId) {
+                    clearTimeout(speechTimeoutId);
                 }
+
+                // Set a new timeout - if user doesn't speak for 1.5 seconds, send to Claude
+                speechTimeoutId = setTimeout(() => {
+                    if (accumulatedTranscript.trim().length > 0) {
+                        console.log(`[Speech] Pause detected! Sending to Claude: "${accumulatedTranscript}"`);
+                        handleUserSpeech(accumulatedTranscript);
+                        accumulatedTranscript = '';
+                    }
+                }, 1500);
             };
 
             recognition.onerror = (event) => {
                 updateStatus(`Error: ${event.error}`, 'error');
+                console.error(`[Speech] Error: ${event.error}`);
             };
 
             recognition.onend = () => {
+                console.log('[Speech] Recognition ended');
+                // Send any remaining transcript when recognition ends
+                if (accumulatedTranscript.trim().length > 0) {
+                    console.log(`[Speech] Recognition ended, sending: "${accumulatedTranscript}"`);
+                    handleUserSpeech(accumulatedTranscript);
+                    accumulatedTranscript = '';
+                }
                 if (isListening) {
                     recognition.start();
                 }
